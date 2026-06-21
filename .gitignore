@@ -1,0 +1,10 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+server/instance/
+instance/
+.pytest_cache/
+.venv/
+.DS_Store
+
