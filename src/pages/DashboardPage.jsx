@@ -4,7 +4,7 @@ import PageHeader from "../components/PageHeader";
 import { usePlanner } from "../context/PlannerContext";
 
 export default function DashboardPage() {
-  const { dashboard, loading, error } = usePlanner();
+  const { dashboard, loading, error, user } = usePlanner();
   const todayLabel = new Date().toLocaleDateString([], {
     weekday: "long",
     month: "long",
@@ -22,7 +22,7 @@ export default function DashboardPage() {
     <>
       <PageHeader
         eyebrow={todayLabel}
-        title="Good afternoon, April."
+        title={`Good afternoon, ${user.name.split(" ")[0]}.`}
         description="Here is the clearest path through your workload today."
         action={<Link className="primary-button" to="/assignments">View assignments</Link>}
       />

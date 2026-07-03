@@ -65,6 +65,13 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+Copy the example environment file if you want to customize local secrets or the
+database connection:
+
+```bash
+cp .env.example .env
+```
+
 Seed and start the Flask API:
 
 ```bash
@@ -92,7 +99,20 @@ Open the local URL printed by Vite.
 ```bash
 pytest
 npm run build
+npm test
 ```
+
+## API Routes
+
+- `POST /api/signup`, `POST /api/login`, `DELETE /api/logout`, and `GET /api/me`
+- `GET/POST /api/courses` and `PATCH/DELETE /api/courses/<id>`
+- `GET/POST /api/assignments` and `PATCH/DELETE /api/assignments/<id>`
+- `GET/POST /api/study-sessions` and `PATCH/DELETE /api/study-sessions/<id>`
+- `GET /api/dashboard`
+
+All course, assignment, study-session, and dashboard routes require a logged-in
+session. The backend checks ownership before returning, updating, or deleting
+records.
 
 ## PostgreSQL Configuration
 
